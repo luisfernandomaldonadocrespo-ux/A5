@@ -1,0 +1,286 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    cursor: url('./imagenes y audios/cursor.cur'), auto;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(1.2) rotate(-15deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+body {
+    min-height: 100vh;
+    background: #141416;
+    background-image: url('./imagenes y audios/Fondo inicio de pagina.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    color: #f4efe6;
+    font-family: "MS PGothic", "MS UI Gothic", Osaka, sans-serif;
+    font-size: clamp(1.4rem, 1.2rem + 0.5vw, 1.8rem);
+    line-height: 1.55;
+    animation: aparecer 0.8s ease forwards;
+}
+
+a,
+button,
+input {
+    cursor: url('./imagenes y audios/hover.jpg'), auto;
+}
+
+iframe{
+    cursor:se-resize;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.4rem;
+    padding: 0.6rem 1.2rem;
+    background: #0c0c10;
+    border-bottom: 1px solid #333;
+    font-size: 1.3rem;
+    font-family: "MS PGothic", "MS UI Gothic", Osaka, sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: #eee;
+    text-decoration: none;
+    padding: 0;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+
+nav a:hover {
+    color: #ffe14a;
+    text-decoration: underline;
+}
+
+nav img {
+    width: 50px;
+    height: 30px;
+    margin-left: 1rem;
+}
+
+header {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+main {
+    width: min(980px, 90%);
+    margin: 2rem auto;
+    padding: 1rem;
+    min-height: 940px;
+    background-image: url('./imagenes y audios/fondoiniciosinluces.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    animation: aparecer 1s ease 0.2s forwards;
+    opacity: 0;
+}
+
+.ubicacion-container {
+    background: linear-gradient(135deg, rgba(34, 30, 40, 0.95), rgba(26, 16, 32, 0.9));
+    border: 2px solid #5c4a38;
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    animation: aparecer 1s ease 0.3s forwards;
+    opacity: 0;
+}
+
+h1,
+h2 {
+    font-family: "MS PMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    color: #ffe14a;
+    text-shadow: 2px 2px 0 #1a1020, -1px -1px 0 #ff4fa3, 0 0 15px rgba(255, 225, 74, 0.4);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+}
+
+.mapa-wrapper {
+    border: 3px solid #ff4fa3;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(255, 79, 163, 0.3), inset 0 0 0 1px rgba(255, 225, 74, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.mapa-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 450px;
+    border: none;
+}
+
+.info-direccion {
+    background: rgba(255, 79, 163, 0.1);
+    border: 1px solid rgba(255, 79, 163, 0.3);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.info-direccion h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #ff4fa3;
+    text-shadow: 1px 1px 0 #1a1020, 0 0 10px rgba(255, 79, 163, 0.5);
+}
+
+.info-direccion p {
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+    color: #f4efe6;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 1024px) {
+    .ubicacion-container {
+        padding: 2rem;
+    }
+
+    .mapa-wrapper iframe {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ubicacion-container {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .mapa-wrapper iframe {
+        height: 350px;
+    }
+
+    .info-direccion h2 {
+        font-size: 1.8rem;
+    }
+
+    .info-direccion p {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .mapa-wrapper iframe {
+        height: 300px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .mapa-wrapper iframe {
+        height: 500px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body,
+    main,
+    .ubicacion-container {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "MS PGothic", "MS UI Gothic", Osaka, sans-serif;
+    position: sticky;
+    top: 0px;
+    gap: 0.4rem 1.4rem;
+    background: rgb(12, 12, 16);
+    border-bottom: 1px solid rgb(51, 51, 51);
+}
+
+footer img {
+    width: 50px;
+    height: 30px;
+    margin-left: 1rem;
+}
+
+footer nav a {
+    color: #f4efe6;
+    text-decoration: none;
+}
+
+footer nav a:hover {
+    color: #ffe14a;
+    text-decoration: underline;
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+        font-size: 12pt;
+    }
+
+    nav,
+    footer,
+    audio {
+        display: none;
+    }
+
+    main {
+        animation: none;
+        opacity: 1;
+        background-image: none;
+    }
+
+    .ubicacion-container {
+        animation: none;
+        opacity: 1;
+        background: white;
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+}
